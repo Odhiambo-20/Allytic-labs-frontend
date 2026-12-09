@@ -21,6 +21,8 @@ import LatestModels from './pages/LatestModels';
 
 import Solarpanels from './pages/solarpanels';  
 import CookieConsent from './components/CookieConsent';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import CookiePolicy from './pages/CookiePolicy';
 
 
 export default function App() {
@@ -48,6 +50,8 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/oauth2/redirect" element={<OAuthRedirect />} />
+        <Route path="/privacy" element={<PrivacyPolicy />} />
+        <Route path="/cookies" element={<CookiePolicy />} />
       </Routes>
       <CookieConsent />
     </div>
