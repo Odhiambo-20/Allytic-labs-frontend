@@ -25,6 +25,10 @@ export interface AuthResponse {
   errors?: Record<string, string | string[]>;
 }
 
+export interface RegistrationRequest extends SignupForm {
+  name: string;
+}
+
 export interface OAuthSession {
   userId: string | null;
   email: string | null;

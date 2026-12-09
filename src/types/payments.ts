@@ -20,10 +20,27 @@ export interface OrderForm {
 }
 
 export interface OrderTotals {
-  subtotal: number;
-  shipping: number;
-  tax: number;
-  total: number;
+  subtotal: string;
+  shipping: string;
+  tax: string;
+  total: string;
+}
+
+export interface PaymentRequest {
+  userId: string;
+  amount: number;
+  currency: 'USD' | 'KES';
+  paymentMethod: 'STRIPE' | 'MPESA' | 'QR_CODE';
+  description: string;
+  merchantId?: string;
+  merchantName?: string;
+  orderId?: string;
+  customerEmail: string;
+  customerPhone?: string;
+  phoneNumber?: string;
+  idempotencyKey: string;
+  timestamp: number;
+  metadata: Record<string, string>;
 }
 
 export interface PaymentResponse {

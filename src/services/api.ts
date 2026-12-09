@@ -11,6 +11,8 @@ import type {
   Robot,
   SolarPanel,
 } from '../types/api';
+import type { AuthResponse, LoginForm, RegistrationRequest } from '../types/auth';
+import type { MpesaPaymentResponse, PaymentRequest, PaymentResponse, StripePaymentResponse } from '../types/payments';
 
 const API_BASE_URL = API_V1_BASE_URL;
 
@@ -161,10 +163,46 @@ export const newsletterAPI = {
     }),
 };
 
+export const authAPI = {
+  login: (credentials: LoginForm): Promise<AuthResponse> =>
+    fetchAPI<AuthResponse>('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ username: credentials.email, password: credentials.password }),
+    }),
+  register: (registration: RegistrationRequest): Promise<AuthResponse> =>
+    fetchAPI<AuthResponse>('/auth/register', {
+      method: 'POST',
+      body: JSON.stringify(registration),
+    }),
+};
+
+export const paymentsAPI = {
+  createStripeIntent: (request: PaymentRequest, token: string): Promise<StripePaymentResponse> =>
+    fetchAPI<StripePaymentResponse>('/payments/stripe/create-intent', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(request),
+    }),
+  initiateMpesa: (request: PaymentRequest, token: string): Promise<MpesaPaymentResponse> =>
+    fetchAPI<MpesaPaymentResponse>('/payments/mpesa/stkpush', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(request),
+    }),
+  generateQr: (request: PaymentRequest, token: string): Promise<PaymentResponse> =>
+    fetchAPI<PaymentResponse>('/payments/qr/generate', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(request),
+    }),
+};
+
 export default {
   droneAPI,
   robotAPI,
   solarPanelAPI,
   contactAPI,
   newsletterAPI,
+  authAPI,
+  paymentsAPI,
 };
