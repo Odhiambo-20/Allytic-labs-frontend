@@ -2,8 +2,8 @@ import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
-import Robots from './pages/robots';
-import Drones from './pages/drones';
+import Robots from './pages/Robots';
+import Drones from './pages/Drones';
 import About from './pages/About';
 import Partnerships from './pages/Partnerships';
 import Contact from './pages/Contact';
@@ -19,7 +19,7 @@ import Support from './pages/Support';
 
 import LatestModels from './pages/LatestModels';
 
-import Solarpanels from './pages/solarpanels';  
+import Solarpanels from './pages/SolarPanels';  
 import CookieConsent from './components/CookieConsent';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import CookiePolicy from './pages/CookiePolicy';
