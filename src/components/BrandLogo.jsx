@@ -30,32 +30,16 @@ const BrandLogo = ({ className = '', compact = false }) => (
       </g>
 
       <text
-        x="89"
-        y="170"
-        fill="currentColor"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontSize="92"
-        fontWeight="500"
-        letterSpacing="2"
-      >
-        BELL
-      </text>
-      <path
-        d="M327 170 372 99 417 170h-23l-22-40-22 40z"
-        fill="currentColor"
-        aria-hidden="true"
-      />
-      <text
         x="250"
-        y="226"
+        y="170"
         fill="currentColor"
         textAnchor="middle"
         fontFamily="Arial, Helvetica, sans-serif"
-        fontSize="40"
-        fontWeight="400"
-        letterSpacing="12"
+        fontSize="58"
+        fontWeight="600"
+        letterSpacing="1"
       >
-        TECHNOLOGIES
+        QUESTAFRIKA
       </text>
     </svg>
   </Link>
