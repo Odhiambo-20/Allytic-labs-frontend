@@ -4,11 +4,13 @@ import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { CreditCard, Lock, ArrowLeft, Check, MapPin, Smartphone, AlertCircle, Loader } from 'lucide-react';
 import { API_V1_BASE_URL } from '../config/api';
+import type { OrderForm, OrderLocationState, OrderTotals, PaymentResponse, ShippingMethod } from '../types/payments';
+import type { RobotCatalogueItem } from '../types/products';
 
 function Order() {
   const location = useLocation();
   const navigate = useNavigate();
-  const [robot, setRobot] = useState<any>(null);
+  const [robot, setRobot] = useState<RobotCatalogueItem | null>(null);
   const [orderConfirmed, setOrderConfirmed] = useState(false);
   const [showMap, setShowMap] = useState(false);
   const [mapCoordinates, setMapCoordinates] = useState({ lat: 0, lng: 0 });
@@ -16,7 +18,7 @@ function Order() {
   const [paymentError, setPaymentError] = useState<string | null>(null);
   const [paymentId, setPaymentId] = useState<string | null>(null);
 
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<OrderForm>({
     fullName: '',
     email: '',
     phone: '',
@@ -42,7 +44,7 @@ function Order() {
 
 
   useEffect(() => {
-    const orderData = location.state?.robot;
+    const orderData = (location.state as OrderLocationState | null)?.robot;
     console.log('Received robot data:', orderData);
     
     if (orderData) {
@@ -217,10 +219,10 @@ function Order() {
 
       const paymentRequest = {
         userId: userId,
-        amount: parseFloat(totals.total),
+        amount: Number(totals.total),
         currency: 'USD',
         paymentMethod: 'STRIPE',
-        description: `Purchase of ${robot.name}`,
+        description: `Purchase of ${robot?.name ?? 'selected product'}`,
         merchantId: 'MERCHANT-001',
         merchantName: 'QuestAfrika',
         orderId: `ORDER-${Date.now()}`,
@@ -229,8 +231,8 @@ function Order() {
         idempotencyKey: generateIdempotencyKey(),
         timestamp: Date.now(),
         metadata: {
-          productName: robot.name,
-          productType: robot.type,
+          productName: robot?.name ?? 'selected product',
+          productType: robot?.type ?? 'robot',
           shippingMethod: formData.shippingMethod,
           shippingAddress: `${formData.address}, ${formData.city}, ${formData.state} ${formData.zipCode}`
         }
@@ -307,7 +309,7 @@ function Order() {
         currency: 'KES',
         paymentMethod: 'MPESA',
         phoneNumber: phoneNumber,
-        description: `Purchase of ${robot.name}`,
+        description: `Purchase of ${robot?.name ?? 'selected product'}`,
         merchantId: 'MERCHANT-001',
         merchantName: 'QuestAfrika',
         orderId: `ORDER-${Date.now()}`,
@@ -316,8 +318,8 @@ function Order() {
         idempotencyKey: generateIdempotencyKey(),
         timestamp: Date.now(),
         metadata: {
-          productName: robot.name,
-          productType: robot.type,
+          productName: robot?.name ?? 'selected product',
+          productType: robot?.type ?? 'robot',
           shippingMethod: formData.shippingMethod,
           shippingAddress: `${formData.address}, ${formData.city}, ${formData.state} ${formData.zipCode}`
         }
@@ -382,13 +384,13 @@ function Order() {
         amount: parseFloat(totals.total),
         currency: 'USD',
         paymentMethod: 'QR_CODE',
-        description: `Purchase of ${robot.name}`,
+        description: `Purchase of ${robot?.name ?? 'selected product'}`,
         merchantId: 'MERCHANT-001',
         customerEmail: formData.email,
         idempotencyKey: generateIdempotencyKey(),
         timestamp: Date.now(),
         metadata: {
-          productName: robot.name,
+          productName: robot?.name ?? 'selected product',
           customerEmail: formData.email,
           shippingAddress: `${formData.address}, ${formData.city}, ${formData.state} ${formData.zipCode}`
         }

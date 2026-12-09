@@ -8,6 +8,7 @@ import DeliveryDrone from '../assets/delivery drone.jpg';
 import DroneImage from '../assets/drone.jpg';
 import AgriculturalDrone from '../assets/agricultural drone.jpg';
 import DroneVideo from '../assets/drone.mp4';
+import type { DroneCatalogueItem } from '../types/products';
 
 const droneAPI = {
   getAll: async () => {
@@ -93,7 +94,7 @@ const Drones = () => {
   const navigate = useNavigate();
   const [currentGalleryIndex, setCurrentGalleryIndex] = useState(0);
   const [hoveredDroneId, setHoveredDroneId] = useState<number | null>(null);
-  const [droneApplications, setDroneApplications] = useState<any[]>([]);
+  const [droneApplications, setDroneApplications] = useState<DroneCatalogueItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 

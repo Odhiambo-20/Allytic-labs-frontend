@@ -3,18 +3,12 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff, AlertCircle } from 'lucide-react';
 import { API_V1_BASE_URL } from '../config/api';
+import type { AuthResponse, SignupForm } from '../types/auth';
 
 console.info('SignUp API base URL:', API_V1_BASE_URL);
 
 function SignUp() {
-  const [formData, setFormData] = useState<{
-    firstName: string;
-    lastName: string;
-    email: string;
-    username: string;
-    password: string;
-    confirmPassword: string;
-  }>({
+  const [formData, setFormData] = useState<SignupForm>({
     firstName: '',
     lastName: '',
     email: '',
@@ -131,7 +125,7 @@ function SignUp() {
         throw new Error('Server returned invalid response. Please try again.');
       }
 
-      const data = await response.json();
+      const data = (await response.json()) as AuthResponse;
       console.log('Registration response:', data);
 
       if (response.ok) {
@@ -170,9 +164,10 @@ function SignUp() {
         
         if (data.errors) {
           // Backend validation errors
-          const backendErrors = {};
+          const backendErrors: Record<string, string> = {};
           Object.keys(data.errors).forEach(key => {
-            backendErrors[key] = data.errors[key];
+            const value = data.errors?.[key];
+            backendErrors[key] = Array.isArray(value) ? value.join(', ') : String(value ?? 'Invalid value');
           });
           setErrors(backendErrors);
           setApiError('Please correct the errors below.');

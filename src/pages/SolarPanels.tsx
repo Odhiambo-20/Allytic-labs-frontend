@@ -10,10 +10,11 @@ import solarFarmImage from '../assets/solar panels.jpg';
 import cuttingEdgeImage from '../assets/cutting-edge solar panels.jpg';
 import solarPanels1Image from '../assets/solar panels 1.jpg';
 import RoofTopSolar from '../assets/roof-top solar.jpg';
+import type { SolarPanelCatalogueItem } from '../types/products';
 
 const SolarPanels = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [solarPanels, setSolarPanels] = useState<any[]>([]);
+  const [solarPanels, setSolarPanels] = useState<SolarPanelCatalogueItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedType, setSelectedType] = useState('all');
@@ -203,7 +204,7 @@ const SolarPanels = () => {
             <p className="text-xl text-slate-700 mb-8 max-w-3xl mx-auto">Explore our complete range of solar panels designed for residential, commercial, and industrial applications</p>
             <div className="flex flex-wrap justify-center gap-3 mb-8">
               {panelTypes.map((type) => (
-                <button key={type} onClick={() => setSelectedType(type)} className={`px-6 py-2 rounded-full font-semibold transition-all duration-300 ${selectedType === type ? 'bg-gradient-to-r from-orange-600 to-yellow-600 text-white' : 'bg-white text-slate-700 hover:bg-orange-100 border border-orange-200'}`}>{type === 'all' ? 'All Panels' : type}</button>
+                <button key={type} onClick={() => setSelectedType(type || 'all')} className={`px-6 py-2 rounded-full font-semibold transition-all duration-300 ${selectedType === type ? 'bg-gradient-to-r from-orange-600 to-yellow-600 text-white' : 'bg-white text-slate-700 hover:bg-orange-100 border border-orange-200'}`}>{type === 'all' ? 'All Panels' : type}</button>
               ))}
             </div>
           </div>

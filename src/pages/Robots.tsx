@@ -10,10 +10,11 @@ import FoodTestingRobot from '../assets/Food Testing Robot.webm';
 import AgriculturalRobotVideo from '../assets/Agricultural Robot.webm';
 import RoboticDog from '../assets/Robotic Dog.mp4';
 import IndustrialRobotVideo from '../assets/Industrial Robot.webm';
+import type { RobotCatalogueItem } from '../types/products';
 
 function Robots() {
   const navigate = useNavigate();
-  const [robots, setRobots] = useState<any[]>([]);
+  const [robots, setRobots] = useState<RobotCatalogueItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedType, setSelectedType] = useState('all');
@@ -204,7 +205,7 @@ function Robots() {
                 {robotTypes.map((type) => (
                   <button
                     key={type}
-                    onClick={() => setSelectedType(type)}
+                    onClick={() => setSelectedType(type || 'all')}
                     className={`px-6 py-2 rounded-full font-semibold transition-all duration-300 ${
                       selectedType === type
                         ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white'

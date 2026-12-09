@@ -5,13 +5,14 @@ import { useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, AlertCircle } from 'lucide-react';
 import { API_V1_BASE_URL, buildOAuthAuthorizeUrl } from '../config/api';
 import BrandLogo from '../components/BrandLogo';
+import type { AuthResponse, LoginForm } from '../types/auth';
 
 console.info('Login API base URL:', API_V1_BASE_URL);
 
 const Login = () => {
   const navigate = useNavigate();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState<LoginForm['email']>('');
+  const [password, setPassword] = useState<LoginForm['password']>('');
   const [step, setStep] = useState(1);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
@@ -83,7 +84,7 @@ const Login = () => {
         throw new Error('Server returned invalid response. Please try again.');
       }
 
-      const data = await response.json();
+      const data = (await response.json()) as AuthResponse;
       console.log('Login response:', data);
 
       if (response.ok && data.status === 'success') {
