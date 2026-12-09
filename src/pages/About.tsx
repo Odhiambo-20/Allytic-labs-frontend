@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BriefcaseBusiness, ChevronDown, Cpu, Drone, History, Leaf, Menu, Newspaper, X, Zap } from 'lucide-react';
+import { ArrowRight, BriefcaseBusiness, ChevronDown, Cpu, Drone, History, Leaf, Menu, Newspaper, X, Zap, type LucideIcon } from 'lucide-react';
 import SiteFooter from '../components/SiteFooter';
 import roboticsVideo from '../assets/advanced robotics.mp4';
 import robotOneVideo from '../assets/robot1.mp4';
@@ -77,19 +77,19 @@ const storySections = [
   },
 ];
 
-const anchors = [
+const anchors: Array<[string, string]> = [
   ['#body-of-work', 'Our Body of Work'],
-  ...storySections.map(({ id, title }) => [`#${id}`, title]),
+  ...storySections.map(({ id, title }): [string, string] => [`#${id}`, title]),
 ];
 
-const resourceLinks = [
+const resourceLinks: Array<[string, string, string, LucideIcon]> = [
   ['History', 'How QuestAfrika is building its technology platform', '/about', History],
   ['Newsroom', 'Company updates and deployment notes', '/news', Newspaper],
   ['Careers', 'Join the team building practical technology', '/careers', BriefcaseBusiness],
   ['Partners', 'Work with us across supply, deployment, and channels', '/partners', ArrowRight],
 ];
 
-const subnavMenus = [
+const subnavMenus: Array<{ label: string; links: Array<[string, string]> }> = [
   {
     label: 'Company',
     links: [
@@ -135,7 +135,7 @@ const subnavMenus = [
 ];
 
 function About() {
-  const [openMenu, setOpenMenu] = useState(null);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(true);
   const [activeSectionId, setActiveSectionId] = useState('body-of-work');
 
@@ -143,10 +143,10 @@ function About() {
     const sectionIds = anchors.map(([href]) => href.slice(1));
     const sections = sectionIds
       .map((id) => document.getElementById(id))
-      .filter(Boolean);
+      .filter((section): section is HTMLElement => section !== null);
     let ticking = false;
 
-    const updateHash = (id) => {
+    const updateHash = (id: string): void => {
       const nextUrl = `${window.location.pathname}#${id}`;
       if (window.location.hash !== `#${id}`) {
         window.history.replaceState(null, '', nextUrl);
@@ -158,7 +158,7 @@ function About() {
       const activeSection = sections.reduce((current, section) => {
         const sectionTop = section.offsetTop;
         return sectionTop <= viewportAnchor ? section : current;
-      }, sections[0]);
+      }, sections[0] as HTMLElement);
 
       if (activeSection?.id) {
         updateHash(activeSection.id);
@@ -278,7 +278,7 @@ function About() {
             >
               <X className="h-5 w-5" />
             </button>
-            <p className="mb-8 text-2xl font-bold tracking-normal">BELLA</p>
+            <p className="mb-8 text-2xl font-bold tracking-normal">QUESTAFRIKA</p>
             <nav className="space-y-4 text-slate-300">
               {anchors.map(([href, label]) => (
                 <a key={href} href={href} className="block text-base leading-7 transition hover:text-white">
