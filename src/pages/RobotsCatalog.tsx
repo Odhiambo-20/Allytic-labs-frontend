@@ -216,10 +216,6 @@ function RobotsCatalog() {
     setCurrentIndex((prev) => (prev - 1 + robots.length) % robots.length);
   };
 
-  const goToSlide = (index: number): void => {
-    setCurrentIndex(index);
-  };
-
   const currentRobot = robots[currentIndex];
 
   return (

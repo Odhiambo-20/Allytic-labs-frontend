@@ -4,7 +4,7 @@ import React, { useState, useEffect, type ChangeEvent, type FormEvent } from 're
 import { useLocation, useNavigate } from 'react-router-dom';
 import { CreditCard, Lock, ArrowLeft, Check, MapPin, Smartphone, AlertCircle, Loader } from 'lucide-react';
 import { API_V1_BASE_URL } from '../config/api';
-import type { OrderForm, OrderLocationState, OrderTotals, PaymentResponse, ShippingMethod } from '../types/payments';
+import type { OrderForm, OrderLocationState, OrderTotals, PaymentResponse } from '../types/payments';
 import type { RobotCatalogueItem } from '../types/products';
 
 function Order() {

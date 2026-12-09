@@ -10,7 +10,6 @@ import {
   Headphones,
   Instagram,
   Linkedin,
-  Mail,
   MapPin,
   MessageSquare,
   Phone,

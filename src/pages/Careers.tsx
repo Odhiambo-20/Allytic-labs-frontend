@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowRight, BriefcaseBusiness, Cpu, Leaf, ShieldCheck } from 'lucide-react';
 import SiteFooter from '../components/SiteFooter';
 

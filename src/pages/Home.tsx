@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronRight, Zap, ChevronLeft, ArrowRight, ChevronDown } from 'lucide-react';
+import { ChevronRight, ChevronLeft, ArrowRight, ChevronDown } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import BrandLogo from '../components/BrandLogo';
 import robotVideo from '../assets/robot.mp4';
@@ -12,7 +12,6 @@ import SolarEnergy from '../assets/solar energy.mp4';
 const Home = () => {
   const navigate = useNavigate();
   const [activeSection, setActiveSection] = useState(0);
-  const [scrollPosition, setScrollPosition] = useState(0);
   const [currentGalleryIndex, setCurrentGalleryIndex] = useState(0);
 
   useEffect(() => {
@@ -20,14 +19,7 @@ const Home = () => {
       setActiveSection(prev => (prev + 1) % heroSections.length);
     }, 8000);
     return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollPosition(window.scrollY);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const heroSections = [

@@ -65,6 +65,7 @@ const LatestModels = () => {
       setDrones(allDrones);
       setLoading(false);
     }, 500);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
