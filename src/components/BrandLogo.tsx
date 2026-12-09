@@ -1,7 +1,11 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 
-const BrandLogo = ({ className = '', compact = false }) => (
+interface BrandLogoProps {
+  className?: string;
+  compact?: boolean;
+}
+
+const BrandLogo = ({ className = '', compact = false }: BrandLogoProps) => (
   <Link
     to="/"
     className={`group flex shrink-0 items-center text-white ${className}`}
