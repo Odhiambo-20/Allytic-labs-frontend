@@ -1,19 +1,23 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AlertCircle, Loader } from 'lucide-react';
 
 const TOKEN_KEYS = ['accessToken', 'refreshToken', 'token', 'jwt'];
 const USER_KEYS = ['userId', 'email', 'username'];
 
-const getOAuthParams = () => {
+interface OAuthParams {
+  get: (key: string) => string | null;
+}
+
+const getOAuthParams = (): OAuthParams => {
   const queryParams = new URLSearchParams(window.location.search);
   const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
 
   return {
-    get: (key) => queryParams.get(key) || hashParams.get(key),
+    get: (key: string) => queryParams.get(key) || hashParams.get(key),
   };
 };
 
-const storeOAuthSession = (params) => {
+const storeOAuthSession = (params: OAuthParams): boolean => {
   const accessToken = params.get('accessToken') || params.get('token') || params.get('jwt');
   const refreshToken = params.get('refreshToken');
 
