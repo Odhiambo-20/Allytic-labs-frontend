@@ -1,7 +1,7 @@
 // Authentication page typing will be refined with the shared auth models in the next pass.
 // TODO: replace with typed auth form and API response models in Phase 8 follow-up.
-// @ts-nocheck
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, AlertCircle } from 'lucide-react';
 import { API_V1_BASE_URL, buildOAuthAuthorizeUrl } from '../config/api';
 import BrandLogo from '../components/BrandLogo';
@@ -9,10 +9,11 @@ import BrandLogo from '../components/BrandLogo';
 console.info('Login API base URL:', API_V1_BASE_URL);
 
 const Login = () => {
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [step, setStep] = useState(1);
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
@@ -137,7 +138,7 @@ const Login = () => {
           password: data.message || data.error || 'Invalid email or password' 
         });
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error('Login error:', error);
       
       if (error.message.includes('Failed to fetch') || error.message.includes('Network')) {

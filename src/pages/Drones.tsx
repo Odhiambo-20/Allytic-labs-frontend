@@ -1,6 +1,5 @@
 // Product catalogue typing will be refined against the final backend product contract.
 // TODO: align catalogue fields with the backend product contract in Phase 8 follow-up.
-// @ts-nocheck
 import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, ArrowRight, Instagram, Github, Youtube, Linkedin } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
@@ -93,10 +92,10 @@ const droneAPI = {
 const Drones = () => {
   const navigate = useNavigate();
   const [currentGalleryIndex, setCurrentGalleryIndex] = useState(0);
-  const [hoveredDroneId, setHoveredDroneId] = useState(null);
-  const [droneApplications, setDroneApplications] = useState([]);
+  const [hoveredDroneId, setHoveredDroneId] = useState<number | null>(null);
+  const [droneApplications, setDroneApplications] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchDrones = async () => {
@@ -282,7 +281,7 @@ const Drones = () => {
                     alt={drone.name}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                     onError={(e) => {
-                      e.target.src = "https://images.pexels.com/photos/442587/pexels-photo-442587.jpeg?auto=compress&cs=tinysrgb&w=600";
+                      e.currentTarget.src = "https://images.pexels.com/photos/442587/pexels-photo-442587.jpeg?auto=compress&cs=tinysrgb&w=600";
                     }}
                   />
 

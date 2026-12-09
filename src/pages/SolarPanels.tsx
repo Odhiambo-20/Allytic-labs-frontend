@@ -1,6 +1,5 @@
 // Product catalogue typing will be refined against the final backend product contract.
 // TODO: align catalogue fields with the backend product contract in Phase 8 follow-up.
-// @ts-nocheck
 import React, { useState, useEffect } from 'react';
 import { Sun, Zap, TrendingUp, Shield, Leaf, ArrowRight, CheckCircle, Star, MapPin, Phone, Mail, Calendar, Award, BarChart3 } from 'lucide-react';
 import { solarPanelAPI } from '../services/api';
@@ -14,9 +13,9 @@ import RoofTopSolar from '../assets/roof-top solar.jpg';
 
 const SolarPanels = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [solarPanels, setSolarPanels] = useState([]);
+  const [solarPanels, setSolarPanels] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
   const [selectedType, setSelectedType] = useState('all');
 
   useEffect(() => {
@@ -215,7 +214,7 @@ const SolarPanels = () => {
               {filteredPanels.map((panel) => (
                 <div key={panel.id} className="bg-white rounded-2xl overflow-hidden border border-orange-200 hover:border-orange-400 hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
                   <div className="relative h-64 overflow-hidden">
-                    <img src={panel.image || solarPanels1Image} alt={panel.name} className="w-full h-full object-cover" onError={(e) => { e.target.src = solarPanels1Image; }} />
+                    <img src={panel.image || solarPanels1Image} alt={panel.name} className="w-full h-full object-cover" onError={(e) => { e.currentTarget.src = solarPanels1Image; }} />
                     <div className="absolute top-4 right-4 bg-orange-600/90 backdrop-blur-sm px-3 py-1 rounded-full"><span className="text-white text-sm font-semibold">{panel.type}</span></div>
                   </div>
                   <div className="p-6">

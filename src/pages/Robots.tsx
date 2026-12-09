@@ -1,6 +1,5 @@
 // Product catalogue typing will be refined against the final backend product contract.
 // TODO: align catalogue fields with the backend product contract in Phase 8 follow-up.
-// @ts-nocheck
 import React, { useState, useEffect } from 'react';
 import { ChevronRight, Instagram, Github, Youtube, Linkedin } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -14,9 +13,9 @@ import IndustrialRobotVideo from '../assets/Industrial Robot.webm';
 
 function Robots() {
   const navigate = useNavigate();
-  const [robots, setRobots] = useState([]);
+  const [robots, setRobots] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
   const [selectedType, setSelectedType] = useState('all');
 
   // Fetch robots from backend on component mount
@@ -256,7 +255,7 @@ function Robots() {
                       alt={robot.name}
                       className="w-full h-full object-cover"
                       onError={(e) => {
-                        e.target.src = "https://images.pexels.com/photos/8566473/pexels-photo-8566473.jpeg?auto=compress&cs=tinysrgb&w=600";
+                        e.currentTarget.src = "https://images.pexels.com/photos/8566473/pexels-photo-8566473.jpeg?auto=compress&cs=tinysrgb&w=600";
                       }}
                     />
                     <div className="absolute top-4 right-4 bg-blue-600/90 backdrop-blur-sm px-3 py-1 rounded-full">

@@ -1,6 +1,5 @@
 // Registration page typing will be refined with the shared auth models in the next pass.
 // TODO: replace with typed registration form and API response models in Phase 8 follow-up.
-// @ts-nocheck
 import React, { useState } from 'react';
 import { Eye, EyeOff, AlertCircle } from 'lucide-react';
 import { API_V1_BASE_URL } from '../config/api';
@@ -8,7 +7,14 @@ import { API_V1_BASE_URL } from '../config/api';
 console.info('SignUp API base URL:', API_V1_BASE_URL);
 
 function SignUp() {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<{
+    firstName: string;
+    lastName: string;
+    email: string;
+    username: string;
+    password: string;
+    confirmPassword: string;
+  }>({
     firstName: '',
     lastName: '',
     email: '',
@@ -18,7 +24,7 @@ function SignUp() {
   });
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [isLoading, setIsLoading] = useState(false);
   const [apiError, setApiError] = useState('');
 
@@ -49,7 +55,7 @@ function SignUp() {
   };
 
   const validateForm = () => {
-    const newErrors = {};
+    const newErrors: Record<string, string> = {};
 
     if (!formData.firstName.trim()) {
       newErrors.firstName = 'First name is required';
@@ -176,7 +182,7 @@ function SignUp() {
           setApiError('Registration failed. Please try again.');
         }
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error('Registration error:', error);
       
       if (error.message.includes('Failed to fetch') || error.message.includes('Network')) {

@@ -1,6 +1,5 @@
 // Payment flow typing will be refined after the backend payment response contracts are finalized.
 // TODO: type payment provider responses and order state in Phase 8 follow-up.
-// @ts-nocheck
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { CreditCard, Lock, ArrowLeft, Check, MapPin, Smartphone, AlertCircle, Loader } from 'lucide-react';
@@ -9,13 +8,13 @@ import { API_V1_BASE_URL } from '../config/api';
 function Order() {
   const location = useLocation();
   const navigate = useNavigate();
-  const [robot, setRobot] = useState(null);
+  const [robot, setRobot] = useState<any>(null);
   const [orderConfirmed, setOrderConfirmed] = useState(false);
   const [showMap, setShowMap] = useState(false);
   const [mapCoordinates, setMapCoordinates] = useState({ lat: 0, lng: 0 });
   const [isProcessing, setIsProcessing] = useState(false);
-  const [paymentError, setPaymentError] = useState(null);
-  const [paymentId, setPaymentId] = useState(null);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
+  const [paymentId, setPaymentId] = useState<string | null>(null);
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -33,7 +32,7 @@ function Order() {
     paymentMethod: 'mpesa'
   });
 
-  const shippingCosts = {
+  const shippingCosts: Record<string, number> = {
     standard: 0,
     express: 49.99,
     overnight: 99.99
@@ -150,7 +149,7 @@ function Order() {
         alert('Could not find the exact location for this address. Please verify the address is correct and try again.');
         return;
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error('Geocoding error:', error);
       alert('Error loading map. Please check your internet connection and try again.');
     }
@@ -271,7 +270,7 @@ function Order() {
 
       setPaymentId(paymentResponse.paymentId);
       return paymentResponse;
-    } catch (error) {
+    } catch (error: any) {
       console.error('Stripe payment error:', error);
       throw error;
     }
@@ -363,7 +362,7 @@ function Order() {
       
       setPaymentId(paymentResponse.paymentId);
       return paymentResponse;
-    } catch (error) {
+    } catch (error: any) {
       console.error('M-Pesa payment error:', error);
       throw error;
     }
@@ -424,7 +423,7 @@ function Order() {
       
       setPaymentId(qrResponse.qrCodeToken);
       return qrResponse;
-    } catch (error) {
+    } catch (error: any) {
       console.error('QR payment error:', error);
       throw error;
     }
@@ -468,7 +467,7 @@ function Order() {
         navigate('/robots');
       }, 5000);
 
-    } catch (error) {
+    } catch (error: any) {
       console.error('Payment processing error:', error);
       setPaymentError(error.message || 'Payment processing failed. Please try again.');
     } finally {
@@ -568,8 +567,8 @@ function Order() {
                   height="100%"
                   frameBorder="0"
                   scrolling="no"
-                  marginHeight="0"
-                  marginWidth="0"
+                  marginHeight={0}
+                  marginWidth={0}
                   src={`https://www.openstreetmap.org/export/embed.html?bbox=${mapCoordinates.lng - 0.01},${mapCoordinates.lat - 0.01},${mapCoordinates.lng + 0.01},${mapCoordinates.lat + 0.01}&layer=mapnik&marker=${mapCoordinates.lat},${mapCoordinates.lng}`}
                   style={{ border: 0 }}
                   title="Delivery Location Map"
