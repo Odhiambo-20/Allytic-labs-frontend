@@ -42,7 +42,7 @@ function Robots() {
   // Filter robots by type
   const filteredRobots = selectedType === 'all' 
     ? robots 
-    : robots.filter(robot => robot.type === selectedType);
+    : robots.filter((robot: RobotCatalogueItem) => robot.type === selectedType);
 
   // Get unique robot types for filtering
   const robotTypes = ['all', ...new Set(robots.map(robot => robot.type))];
@@ -53,7 +53,7 @@ function Robots() {
   };
 
   // Handle navigation to order page with robot data
-  const handleOrderNow = (robot) => {
+  const handleOrderNow = (robot: RobotCatalogueItem): void => {
     navigate('/order', { state: { robot } });
   };
 

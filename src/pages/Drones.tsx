@@ -146,7 +146,7 @@ const Drones = () => {
     setCurrentGalleryIndex((prev) => (prev - 1 + galleryItems.length) % galleryItems.length);
   };
 
-  const handleOrderNow = (drone) => {
+  const handleOrderNow = (drone: DroneCatalogueItem): void => {
     console.log('Navigating to order page with drone:', drone);
     navigate('/order', {
       state: { robot: drone },
@@ -270,7 +270,7 @@ const Drones = () => {
 
           {!loading && !error && droneApplications.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {droneApplications.map((drone, index) => (
+              {droneApplications.map((drone: DroneCatalogueItem, index: number) => (
                 <div
                   key={drone.id || index}
                   onMouseEnter={() => setHoveredDroneId(index)}

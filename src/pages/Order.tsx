@@ -1,6 +1,6 @@
 // Payment flow typing will be refined after the backend payment response contracts are finalized.
 // TODO: type payment provider responses and order state in Phase 8 follow-up.
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, type ChangeEvent, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { CreditCard, Lock, ArrowLeft, Check, MapPin, Smartphone, AlertCircle, Loader } from 'lucide-react';
 import { API_V1_BASE_URL } from '../config/api';
@@ -165,7 +165,7 @@ function Order() {
   // FORM HANDLING
   // ============================================================================
 
-  const handleInputChange = (e) => {
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>): void => {
     const { name, value } = e.target;
 
     if (name === 'cardNumber') {
@@ -208,7 +208,7 @@ function Order() {
   // PAYMENT PROCESSING
   // ============================================================================
 
-  const processStripePayment = async (totals) => {
+  const processStripePayment = async (totals: OrderTotals): Promise<PaymentResponse> => {
     try {
       const token = getAuthToken();
       const userId = getUserId();
@@ -278,7 +278,7 @@ function Order() {
     }
   };
 
-  const processMpesaPayment = async (totals) => {
+  const processMpesaPayment = async (totals: OrderTotals): Promise<PaymentResponse> => {
     try {
       const token = getAuthToken();
       const userId = getUserId();
@@ -370,7 +370,7 @@ function Order() {
     }
   };
 
-  const processQRPayment = async (totals) => {
+  const processQRPayment = async (totals: OrderTotals): Promise<PaymentResponse> => {
     try {
       const token = getAuthToken();
       const userId = getUserId();
@@ -431,7 +431,7 @@ function Order() {
     }
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
     setIsProcessing(true);
     setPaymentError(null);

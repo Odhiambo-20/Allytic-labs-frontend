@@ -1,6 +1,6 @@
 // Authentication page typing will be refined with the shared auth models in the next pass.
 // TODO: replace with typed auth form and API response models in Phase 8 follow-up.
-import React, { useState } from 'react';
+import React, { useState, type SyntheticEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, AlertCircle } from 'lucide-react';
 import { API_V1_BASE_URL, buildOAuthAuthorizeUrl } from '../config/api';
@@ -18,12 +18,12 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  const validateEmail = (email) => {
+  const validateEmail = (email: string): boolean => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
   };
 
-  const handleEmailSubmit = (e) => {
+  const handleEmailSubmit = (e: SyntheticEvent): void => {
     e.preventDefault();
     
     if (!email.trim()) {
@@ -40,7 +40,7 @@ const Login = () => {
     setStep(2);
   };
 
-  const handlePasswordSubmit = async (e) => {
+  const handlePasswordSubmit = async (e: SyntheticEvent): Promise<void> => {
     e.preventDefault();
     
     if (!password.trim()) {

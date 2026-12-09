@@ -1,6 +1,6 @@
 // Registration page typing will be refined with the shared auth models in the next pass.
 // TODO: replace with typed registration form and API response models in Phase 8 follow-up.
-import React, { useState } from 'react';
+import React, { useState, type ChangeEvent } from 'react';
 import { Eye, EyeOff, AlertCircle } from 'lucide-react';
 import { API_V1_BASE_URL } from '../config/api';
 import type { AuthResponse, SignupForm } from '../types/auth';
@@ -22,7 +22,7 @@ function SignUp() {
   const [isLoading, setIsLoading] = useState(false);
   const [apiError, setApiError] = useState('');
 
-  const handleChange = (e) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement>): void => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
