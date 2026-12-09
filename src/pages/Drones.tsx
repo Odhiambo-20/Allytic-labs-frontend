@@ -1,4 +1,5 @@
 // Product catalogue typing will be refined against the final backend product contract.
+// TODO: align catalogue fields with the backend product contract in Phase 8 follow-up.
 // @ts-nocheck
 import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, ArrowRight, Instagram, Github, Youtube, Linkedin } from 'lucide-react';

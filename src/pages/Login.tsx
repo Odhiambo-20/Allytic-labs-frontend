@@ -1,4 +1,5 @@
 // Authentication page typing will be refined with the shared auth models in the next pass.
+// TODO: replace with typed auth form and API response models in Phase 8 follow-up.
 // @ts-nocheck
 import React, { useState } from 'react';
 import { Eye, EyeOff, AlertCircle } from 'lucide-react';

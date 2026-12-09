@@ -1,4 +1,5 @@
 // Payment flow typing will be refined after the backend payment response contracts are finalized.
+// TODO: type payment provider responses and order state in Phase 8 follow-up.
 // @ts-nocheck
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
