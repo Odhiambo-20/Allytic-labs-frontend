@@ -34,7 +34,7 @@ export default function CookiePolicy() {
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[620px] border-collapse text-left text-sm">
                 <thead><tr className="border-b border-slate-200 text-slate-500"><th className="px-3 py-3 font-semibold">Name</th><th className="px-3 py-3 font-semibold">Purpose</th><th className="px-3 py-3 font-semibold">Duration</th></tr></thead>
-                <tbody className="text-slate-600"><tr><td className="px-3 py-4 font-mono text-xs text-slate-800">allytic-cookie-consent</td><td className="px-3 py-4">Stores your necessary, analytics, and marketing preference.</td><td className="px-3 py-4">Until cleared or replaced</td></tr></tbody>
+                <tbody className="text-slate-600"><tr><td className="px-3 py-4 font-mono text-xs text-slate-800">questafrika-cookie-consent</td><td className="px-3 py-4">Stores your necessary, analytics, and marketing preference.</td><td className="px-3 py-4">Until cleared or replaced</td></tr></tbody>
               </table>
             </div>
             <p className="mt-4 text-sm leading-7 text-slate-600">At the time this policy was published, the application does not intentionally load a third-party analytics or advertising cookie. If we add one, we will update this table and request the relevant consent before loading it.</p>
@@ -43,7 +43,7 @@ export default function CookiePolicy() {
           <section className="mt-10 space-y-4 text-[15px] leading-7 text-slate-600">
             <h2 className="text-2xl font-semibold text-slate-900">3. Managing your choices</h2>
             <p>Use “Manage Settings” in the consent banner to accept or reject optional categories. You can also delete cookies through your browser settings. Deleting necessary storage may cause preferences, sign-in, or parts of the website to stop working correctly.</p>
-            <p>To request help with your choices, email <a className="font-semibold text-emerald-700 underline" href="mailto:business@bellatechnologies.com">business@bellatechnologies.com</a>. If our use of technologies changes materially, we may ask for consent again.</p>
+            <p>To request help with your choices, email <a className="font-semibold text-emerald-700 underline" href="mailto:business@questafrika.com">business@questafrika.com</a>. If our use of technologies changes materially, we may ask for consent again.</p>
           </section>
         </article>
       </main>

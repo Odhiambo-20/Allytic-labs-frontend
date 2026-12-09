@@ -18,7 +18,7 @@ function Careers() {
             <BriefcaseBusiness className="h-4 w-4" />
             Careers
           </div>
-          <h1 className="max-w-4xl text-5xl font-bold leading-tight tracking-normal md:text-6xl">Build practical technology with Bella.</h1>
+          <h1 className="max-w-4xl text-5xl font-bold leading-tight tracking-normal md:text-6xl">Build practical technology with QuestAfrika.</h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
             We look for people who can move between engineering judgment, field realities, customer care, and careful execution.
           </p>
@@ -44,8 +44,8 @@ function Careers() {
             <p className="mt-4 max-w-3xl text-base leading-7 text-slate-300">
               Send your CV, area of interest, and examples of relevant work. We review applications based on practical capability and reliability.
             </p>
-            <a href="mailto:recruitment@bellatechnologies.com" className="mt-8 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700">
-              recruitment@bellatechnologies.com
+            <a href="mailto:recruitment@questafrika.com" className="mt-8 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700">
+              recruitment@questafrika.com
               <ArrowRight className="h-5 w-5" />
             </a>
           </div>

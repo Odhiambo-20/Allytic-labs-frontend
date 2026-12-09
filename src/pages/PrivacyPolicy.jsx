@@ -20,7 +20,7 @@ export default function PrivacyPolicy() {
         </div>
 
         <article className="mt-8 rounded-3xl bg-white px-7 py-8 shadow-sm md:px-14 md:py-12">
-          <p className="text-[15px] leading-7 text-slate-600">This Privacy Policy applies to the Allytic Labs website and related services. Allytic Labs is operated by Bella Technologies. In this policy, “we”, “us”, and “our” mean Allytic Labs and Bella Technologies. This policy explains how we handle personal information when you visit our website, contact us, create an account, request a demo, or purchase our products and services.</p>
+          <p className="text-[15px] leading-7 text-slate-600">This Privacy Policy applies to the Allytic Labs website and related services. Allytic Labs is operated by QuestAfrika. In this policy, “we”, “us”, and “our” mean Allytic Labs and QuestAfrika. This policy explains how we handle personal information when you visit our website, contact us, create an account, request a demo, or purchase our products and services.</p>
 
           <Section title="1. Information we collect">
             <p><strong className="text-slate-800">Information you provide:</strong> name, email address, phone number, company, delivery or billing details, account credentials, payment-related details, support requests, and any information included in a message or form submission.</p>
@@ -56,7 +56,7 @@ export default function PrivacyPolicy() {
 
           <Section title="8. Your rights">
             <p>Subject to applicable law, you may request access to, correction of, deletion of, or a copy of your personal information. You may also object to or request restriction of certain processing, withdraw consent, or complain to the relevant data-protection authority. We may need to verify your identity before completing a request.</p>
-            <p>To exercise a right, email <a className="font-semibold text-emerald-700 underline" href="mailto:business@bellatechnologies.com">business@bellatechnologies.com</a>. We will respond within the timeframe required by applicable law.</p>
+            <p>To exercise a right, email <a className="font-semibold text-emerald-700 underline" href="mailto:business@questafrika.com">business@questafrika.com</a>. We will respond within the timeframe required by applicable law.</p>
           </Section>
 
           <Section title="9. Children’s privacy">
@@ -64,7 +64,7 @@ export default function PrivacyPolicy() {
           </Section>
 
           <Section title="10. Changes and contact">
-            <p>We may update this policy when our services, technology, or legal obligations change. We will post the new version on this page and update the date above. For privacy questions, contact <a className="font-semibold text-emerald-700 underline" href="mailto:business@bellatechnologies.com">business@bellatechnologies.com</a>.</p>
+            <p>We may update this policy when our services, technology, or legal obligations change. We will post the new version on this page and update the date above. For privacy questions, contact <a className="font-semibold text-emerald-700 underline" href="mailto:business@questafrika.com">business@questafrika.com</a>.</p>
           </Section>
         </article>
       </main>

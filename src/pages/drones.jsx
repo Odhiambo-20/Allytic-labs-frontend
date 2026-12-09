@@ -448,7 +448,7 @@ const Drones = () => {
           <div className="border-t border-gray-800 pt-8">
             <div className="flex flex-col md:flex-row justify-between items-center gap-8">
               <div className="text-sm text-gray-400">
-                <p>&copy; 2025 Bella Technologies. All rights reserved.</p>
+                <p>&copy; 2025 QuestAfrika. All rights reserved.</p>
                 <div className="flex space-x-4 mt-4">
                   <Link to="#" className="hover:text-white transition-colors">Terms and Conditions</Link>
                   <span>|</span>
@@ -460,7 +460,7 @@ const Drones = () => {
                 <p className="text-sm text-gray-400 mb-4 text-center md:text-right">Follow us on social media</p>
                 <div className="flex gap-3">
                   <a
-                    href="https://www.instagram.com/bellatechnologies"
+                    href="https://www.instagram.com/questafrika"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-lg flex items-center justify-center transition-all"
@@ -469,7 +469,7 @@ const Drones = () => {
                     <Instagram className="h-5 w-5 text-white" />
                   </a>
                   <a
-                    href="https://github.com/bellatechnologies"
+                    href="https://github.com/questafrika"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-lg flex items-center justify-center transition-all"
@@ -478,7 +478,7 @@ const Drones = () => {
                     <Github className="h-5 w-5 text-white" />
                   </a>
                   <a
-                    href="https://www.youtube.com/@bellatechnologies"
+                    href="https://www.youtube.com/@questafrika"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-lg flex items-center justify-center transition-all"
@@ -487,7 +487,7 @@ const Drones = () => {
                     <Youtube className="h-5 w-5 text-white" />
                   </a>
                   <a
-                    href="https://www.linkedin.com/company/bellatechnologies"
+                    href="https://www.linkedin.com/company/questafrika"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-lg flex items-center justify-center transition-all"

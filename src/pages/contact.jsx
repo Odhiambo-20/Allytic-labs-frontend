@@ -35,15 +35,15 @@ const contactChannels = [
   {
     label: 'Sales & Projects',
     detail: 'Talk to us about robotics, drones, solar systems, and deployment scope.',
-    value: 'business@bellatechnologies.com',
-    href: 'mailto:business@bellatechnologies.com',
+    value: 'business@questafrika.com',
+    href: 'mailto:business@questafrika.com',
     icon: Building2,
   },
   {
     label: 'General Support',
     detail: 'For product questions, active orders, service requests, and follow-up.',
-    value: 'info@bellatechnologies.com',
-    href: 'mailto:info@bellatechnologies.com',
+    value: 'info@questafrika.com',
+    href: 'mailto:info@questafrika.com',
     icon: Headphones,
   },
   {
@@ -135,7 +135,7 @@ const Contact = () => {
     } catch (error) {
       console.error('Failed to submit contact form:', error);
       setSubmitStatus('error');
-      setErrorMessage('We could not send your message. Please email business@bellatechnologies.com directly.');
+      setErrorMessage('We could not send your message. Please email business@questafrika.com directly.');
     } finally {
       setIsSubmitting(false);
     }
@@ -151,7 +151,7 @@ const Contact = () => {
               Production support and commercial inquiries
             </div>
             <h1 className="max-w-4xl text-5xl font-bold leading-tight tracking-normal md:text-6xl">
-              Contact Bella Technologies
+              Contact QuestAfrika
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
               Reach the team responsible for robotics, drone operations, and solar technology deployments. Send a focused inquiry and we will route it to the right desk.
@@ -421,23 +421,23 @@ const Contact = () => {
             <ul className="mt-4 space-y-3 text-sm text-slate-400">
               <li><Link to="/company" className="hover:text-white">Company</Link></li>
               <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
-              <li><a href="mailto:recruitment@bellatechnologies.com" className="hover:text-white">Careers</a></li>
+              <li><a href="mailto:recruitment@questafrika.com" className="hover:text-white">Careers</a></li>
             </ul>
           </div>
 
           <div>
             <h3 className="font-semibold">Social</h3>
             <div className="mt-4 flex gap-3">
-              <a href="https://www.instagram.com/bellatechnologies" target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-white/20" aria-label="Instagram">
+              <a href="https://www.instagram.com/questafrika" target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-white/20" aria-label="Instagram">
                 <Instagram className="h-5 w-5" />
               </a>
-              <a href="https://github.com/bellatechnologies" target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-white/20" aria-label="GitHub">
+              <a href="https://github.com/questafrika" target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-white/20" aria-label="GitHub">
                 <Github className="h-5 w-5" />
               </a>
-              <a href="https://www.youtube.com/@bellatechnologies" target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-white/20" aria-label="YouTube">
+              <a href="https://www.youtube.com/@questafrika" target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-white/20" aria-label="YouTube">
                 <Youtube className="h-5 w-5" />
               </a>
-              <a href="https://www.linkedin.com/company/bellatechnologies" target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-white/20" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/company/questafrika" target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-white/20" aria-label="LinkedIn">
                 <Linkedin className="h-5 w-5" />
               </a>
             </div>
@@ -445,7 +445,7 @@ const Contact = () => {
         </div>
 
         <div className="mx-auto mt-10 max-w-7xl border-t border-slate-800 px-6 pt-6 text-sm text-slate-500">
-          <p>&copy; 2026 Bella Technologies. All rights reserved.</p>
+          <p>&copy; 2026 QuestAfrika. All rights reserved.</p>
         </div>
       </footer>
     </div>

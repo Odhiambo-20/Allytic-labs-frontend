@@ -17,7 +17,7 @@ const storySections = [
     title: 'The Automation Moment',
     eyebrow: 'Practical intelligence',
     description:
-      'Robotics, aerial systems, and renewable energy are moving from isolated experiments into everyday operations. Bella exists to help organizations make that transition with discipline.',
+      'Robotics, aerial systems, and renewable energy are moving from isolated experiments into everyday operations. QuestAfrika exists to help organizations make that transition with discipline.',
     media: robotOneVideo,
     icon: Cpu,
   },
@@ -53,7 +53,7 @@ const storySections = [
     title: 'Industrial Automation',
     eyebrow: 'Resilient production',
     description:
-      'Automation succeeds when machines, operators, and data work together. Bella designs systems that support production goals without adding unnecessary operational friction.',
+      'Automation succeeds when machines, operators, and data work together. QuestAfrika designs systems that support production goals without adding unnecessary operational friction.',
     media: robotVideo,
     icon: Cpu,
   },
@@ -83,7 +83,7 @@ const anchors = [
 ];
 
 const resourceLinks = [
-  ['History', 'How Bella is building its technology platform', '/about', History],
+  ['History', 'How QuestAfrika is building its technology platform', '/about', History],
   ['Newsroom', 'Company updates and deployment notes', '/news', Newspaper],
   ['Careers', 'Join the team building practical technology', '/careers', BriefcaseBusiness],
   ['Partners', 'Work with us across supply, deployment, and channels', '/partners', ArrowRight],
@@ -114,14 +114,14 @@ const subnavMenus = [
     links: [
       ['Open Roles', '/careers'],
       ['Culture', '/about#like-no-place-you-have-worked'],
-      ['Contact Recruiting', 'mailto:recruitment@bellatechnologies.com'],
+      ['Contact Recruiting', 'mailto:recruitment@questafrika.com'],
     ],
   },
   {
     label: 'News',
     links: [
       ['Company Updates', '/news'],
-      ['Contact Media', 'mailto:business@bellatechnologies.com'],
+      ['Contact Media', 'mailto:business@questafrika.com'],
     ],
   },
   {
@@ -259,7 +259,7 @@ function About() {
               Our Body of Work
             </h1>
             <p className="mt-8 max-w-xl text-xl leading-9 text-white/60">
-              Bella builds practical technology across robotics, drones, and solar energy for organizations that need smarter operations, cleaner power, and dependable automation.
+              QuestAfrika builds practical technology across robotics, drones, and solar energy for organizations that need smarter operations, cleaner power, and dependable automation.
             </p>
           </div>
           <a href="#the-automation-moment" className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-center text-white/50 md:block">

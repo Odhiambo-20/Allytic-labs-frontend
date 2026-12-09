@@ -20,7 +20,7 @@ function News() {
           </div>
           <h1 className="max-w-4xl text-5xl font-bold leading-tight tracking-normal md:text-6xl">Company updates and technology notes.</h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            Follow what Bella is building across robotics, drones, solar, and deployment partnerships.
+            Follow what QuestAfrika is building across robotics, drones, solar, and deployment partnerships.
           </p>
         </div>
       </section>

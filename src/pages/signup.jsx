@@ -400,7 +400,7 @@ function SignUp() {
 
       <footer className="py-6 px-8 border-t border-gray-200">
         <div className="max-w-md mx-auto flex justify-center space-x-6 text-sm text-gray-600">
-          <span>Bella Technologies © 2025</span>
+          <span>QuestAfrika © 2025</span>
           <button onClick={() => window.location.href = '/privacy'} className="hover:text-gray-900 transition-colors">
             Privacy & Legal
           </button>

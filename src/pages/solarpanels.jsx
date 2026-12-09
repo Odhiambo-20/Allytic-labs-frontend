@@ -46,7 +46,7 @@ const SolarPanels = () => {
       name: 'Sarah Johnson',
       company: 'Green Home Solutions',
       rating: 5,
-      text: 'Bella Technologies solar panels have exceeded our expectations. The efficiency is outstanding and the smart monitoring system is incredibly useful.',
+      text: 'QuestAfrika solar panels have exceeded our expectations. The efficiency is outstanding and the smart monitoring system is incredibly useful.',
       location: 'Nairobi, Kenya'
     },
     {
@@ -266,7 +266,7 @@ const SolarPanels = () => {
       <div className="bg-black/5 py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-slate-900 mb-4">Why Choose Bella Solar?</h2>
+            <h2 className="text-4xl font-bold text-slate-900 mb-4">Why Choose QuestAfrika Solar?</h2>
             <p className="text-xl text-slate-700">Experience the advantages of our advanced solar technology and comprehensive service.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -337,12 +337,12 @@ const SolarPanels = () => {
               <h3 className="text-white font-bold mb-4">Contact Info</h3>
               <div className="space-y-2 text-gray-400">
                 <div className="flex items-center gap-2"><Phone className="w-4 h-4" /><span>+254-700-000-000</span></div>
-                <div className="flex items-center gap-2"><Mail className="w-4 h-4" /><span>solar@bella-tech.com</span></div>
+                <div className="flex items-center gap-2"><Mail className="w-4 h-4" /><span>solar@questafrika.com</span></div>
               </div>
             </div>
           </div>
           <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
-            <p>&copy; 2025 Bella Technologies. All rights reserved.</p>
+            <p>&copy; 2025 QuestAfrika. All rights reserved.</p>
           </div>
         </div>
       </div>

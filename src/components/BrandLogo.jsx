@@ -5,13 +5,13 @@ const BrandLogo = ({ className = '', compact = false }) => (
   <Link
     to="/"
     className={`group flex shrink-0 items-center text-white ${className}`}
-    aria-label="Bella Technologies home"
+    aria-label="QuestAfrika home"
   >
     <svg
       className={compact ? 'h-9 w-[5.25rem]' : 'h-14 w-[8.25rem]'}
       viewBox="0 0 500 250"
       role="img"
-      aria-label="Bella Technologies"
+      aria-label="QuestAfrika"
     >
       <g transform="translate(216 0) scale(.38)">
         <path

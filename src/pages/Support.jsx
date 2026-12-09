@@ -18,7 +18,7 @@ function Support() {
             <Headphones className="h-4 w-4" />
             Support
           </div>
-          <h1 className="max-w-4xl text-5xl font-bold leading-tight tracking-normal md:text-6xl">Get help from the Bella team.</h1>
+          <h1 className="max-w-4xl text-5xl font-bold leading-tight tracking-normal md:text-6xl">Get help from the QuestAfrika team.</h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
             Route your request to the right team for product, deployment, service, or partnership support.
           </p>
@@ -49,9 +49,9 @@ function Support() {
                 Contact support
                 <ArrowRight className="h-5 w-5" />
               </Link>
-              <a href="mailto:support@bellatechnologies.com" className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 px-6 py-3 font-semibold text-white transition hover:bg-white/10">
+              <a href="mailto:support@questafrika.com" className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 px-6 py-3 font-semibold text-white transition hover:bg-white/10">
                 <Mail className="h-5 w-5" />
-                support@bellatechnologies.com
+                support@questafrika.com
               </a>
             </div>
           </div>
