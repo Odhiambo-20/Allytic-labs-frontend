@@ -20,6 +20,7 @@ import Support from './pages/Support';
 import LatestModels from './pages/LatestModels';
 
 import Solarpanels from './pages/solarpanels';  
+import CookieConsent from './components/CookieConsent';
 
 
 export default function App() {
@@ -48,6 +49,7 @@ export default function App() {
         <Route path="/signup" element={<Signup />} />
         <Route path="/oauth2/redirect" element={<OAuthRedirect />} />
       </Routes>
+      <CookieConsent />
     </div>
   );
 }
