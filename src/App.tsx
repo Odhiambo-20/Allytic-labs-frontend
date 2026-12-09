@@ -6,7 +6,7 @@ import Robots from './pages/robots';
 import Drones from './pages/drones';
 import About from './pages/About';
 import Partnerships from './pages/Partnerships';
-import Contact from './pages/contact';
+import Contact from './pages/Contact';
 import RobotsCatalog from './pages/RobotsCatalog';
 import Order from './pages/Order';
 import Demo from './pages/Demo';

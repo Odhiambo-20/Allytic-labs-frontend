@@ -8,7 +8,16 @@ import Mavic2 from '../assets/mavic 2.jpg';
 
 const LatestModels = () => {
   const navigate = useNavigate();
-  const [drones, setDrones] = useState([]);
+  interface DroneModel {
+    id: string;
+    name: string;
+    tagline: string;
+    description: string;
+    image: string;
+    timeline: string;
+    gradient: string;
+  }
+  const [drones, setDrones] = useState<DroneModel[]>([]);
   const [loading, setLoading] = useState(true);
 
   const allDrones = [

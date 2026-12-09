@@ -1,8 +1,26 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type SyntheticEvent } from 'react';
 import { ChevronRight, ChevronLeft } from 'lucide-react';
 
 function RobotsCatalog() {
-  const [robots, setRobots] = useState([]);
+  interface RobotSpecifications {
+    weight: string;
+    height: string;
+    batteryLife: string;
+    speed: string;
+  }
+  interface CatalogRobot {
+    id: string;
+    name: string;
+    type: string;
+    description: string;
+    image: string;
+    capabilities: string[];
+    price: string;
+    rating: number;
+    reviews: number;
+    specifications: RobotSpecifications;
+  }
+  const [robots, setRobots] = useState<CatalogRobot[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -198,7 +216,7 @@ function RobotsCatalog() {
     setCurrentIndex((prev) => (prev - 1 + robots.length) % robots.length);
   };
 
-  const goToSlide = (index) => {
+  const goToSlide = (index: number): void => {
     setCurrentIndex(index);
   };
 
@@ -238,8 +256,8 @@ function RobotsCatalog() {
                   src={currentRobot?.image || "https://images.pexels.com/photos/8566473/pexels-photo-8566473.jpeg?auto=compress&cs=tinysrgb&w=1200"}
                   alt={currentRobot?.name}
                   className="w-full h-full object-cover transition-all duration-700"
-                  onError={(e) => {
-                    e.target.src = "https://images.pexels.com/photos/8566473/pexels-photo-8566473.jpeg?auto=compress&cs=tinysrgb&w=1200";
+                  onError={(e: SyntheticEvent<HTMLImageElement>) => {
+                    e.currentTarget.src = "https://images.pexels.com/photos/8566473/pexels-photo-8566473.jpeg?auto=compress&cs=tinysrgb&w=1200";
                   }}
                 />
                 
@@ -292,7 +310,7 @@ function RobotsCatalog() {
 
                     {currentRobot?.capabilities && currentRobot.capabilities.length > 0 && (
                       <div className="flex flex-wrap gap-2 mb-6">
-                        {currentRobot.capabilities.slice(0, 4).map((capability, index) => (
+                        {currentRobot.capabilities.slice(0, 4).map((capability: string, index: number) => (
                           <span
                             key={index}
                             className="text-sm bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full border border-white/30"

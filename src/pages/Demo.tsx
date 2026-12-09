@@ -11,17 +11,18 @@ import SolarEnergy from '../assets/solar energy.mp4';
 const Demo = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const [activeDemo, setActiveDemo] = useState('robot');
+  type DemoType = 'robot' | 'drone' | 'solar';
+  const [activeDemo, setActiveDemo] = useState<DemoType>('robot');
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const demo = params.get('type');
     if (demo && ['robot', 'drone', 'solar'].includes(demo)) {
-      setActiveDemo(demo);
+      setActiveDemo(demo as DemoType);
     }
   }, [location]);
 
-  const demoContent = {
+  const demoContent: Record<DemoType, { title: string; subtitle: string; heroVideo: string; demoVideo: string }> = {
     robot: {
       title: "Advanced Robotics Demo",
       subtitle: "Experience precision automation with AI-powered intelligence",

@@ -111,11 +111,11 @@ const Home = () => {
     setCurrentGalleryIndex((prev) => (prev - 1 + galleryItems.length) % galleryItems.length);
   };
 
-  const handleHeroNavigate = (link) => {
+  const handleHeroNavigate = (link: string): void => {
     navigate(link);
   };
 
-  const handleGalleryNavigate = (link) => {
+  const handleGalleryNavigate = (link: string): void => {
     navigate(link);
   };
 
