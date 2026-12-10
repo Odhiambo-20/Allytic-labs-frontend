@@ -10,7 +10,7 @@ const browserGlobals = Object.fromEntries(
 );
 
 export default [
-  { ignores: ['dist', 'node_modules'] },
+  { ignores: ['dist', '.next', 'node_modules'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

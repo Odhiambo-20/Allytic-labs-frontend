@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from '../lib/navigation';
 import { ChevronRight, Menu, Search, UserCircle, X } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 

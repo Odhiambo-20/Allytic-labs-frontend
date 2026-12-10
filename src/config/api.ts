@@ -14,7 +14,7 @@ const normalizeApiOrigin = (value: string | undefined): string => {
 };
 
 export const API_ORIGIN = normalizeApiOrigin(
-  import.meta.env.VITE_API_ORIGIN || import.meta.env.VITE_API_URL
+  process.env.NEXT_PUBLIC_API_ORIGIN || process.env.VITE_API_ORIGIN || process.env.VITE_API_URL
 );
 
 export const API_V1_BASE_URL = `${API_ORIGIN}/api/v1`;

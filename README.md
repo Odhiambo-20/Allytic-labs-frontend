@@ -1,11 +1,11 @@
 # QuestAfrika Frontend
 
-The QuestAfrika web application is a React and Vite frontend for robotics, drones, solar-energy solutions, support, partnerships, orders, and customer accounts.
+The QuestAfrika web application is a production Next.js and React frontend for robotics, drones, solar-energy solutions, support, partnerships, orders, and customer accounts.
 
 ## Stack
 
 - React 19
-- Vite 5
+- Next.js App Router
 - React Router
 - Tailwind CSS
 - Lucide React icons
@@ -24,8 +24,9 @@ The development server runs at `http://localhost:5173` by default.
 ## Available commands
 
 ```bash
-npm run dev       # Start the development server
+npm run dev       # Start the Next.js development server
 npm run build     # Create a production build
+npm run start     # Serve the production build
 npm run preview   # Preview the production build locally
 ```
 
@@ -98,4 +99,4 @@ Build the application with:
 npm run build
 ```
 
-Deploy the generated `dist/` directory to a static hosting provider. Configure the host to serve `index.html` for client-side routes such as `/privacy`, `/cookies`, and `/robots`.
+Deploy the generated `.next/` build with `npm run start`, or connect the repository to Vercel. The App Router catch-all route currently provides a compatibility boundary for the existing page components while they are being converted to native Next.js routes.

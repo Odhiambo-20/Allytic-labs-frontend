@@ -18,7 +18,7 @@ const API_BASE_URL = API_V1_BASE_URL;
 
 console.log('API Configuration Loaded');
 console.log('Base URL:', API_BASE_URL);
-console.log('Environment:', import.meta.env.MODE);
+console.log('Environment:', process.env.NODE_ENV);
 
 const basicAuthHeader = ({ username, password }: Credentials): string =>
   `Basic ${btoa(`${username}:${password}`)}`;
