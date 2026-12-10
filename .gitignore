@@ -1,0 +1,6 @@
+.next/
+dist/
+node_modules/
+coverage/
+.env.local
+.env.*.local
